@@ -79,7 +79,16 @@ const nextConfig = {
     ];
   },
   redirects: async () => {
-    return [];
+    // Coming-soon mode: every page except the landing page goes home.
+    // Assets, API routes and metadata files (icons, OG images, robots, sitemap) stay reachable.
+    return [
+      {
+        source:
+          "/:path((?!api/|_next/|images/|fonts/|videos/|favicon\\.ico|icon|apple-icon|opengraph-image|twitter-image|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml).+)",
+        destination: "/",
+        permanent: false,
+      },
+    ];
   },
   experimental: {
     optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
